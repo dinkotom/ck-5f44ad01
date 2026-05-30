@@ -170,7 +170,7 @@ PAGE = """<!DOCTYPE html>
   <div class="empty" id="empty">Nic nenalezeno. Zkus jiné slovo.</div>
 
   <footer>
-    <span>Generováno z data.txt</span>
+    <a href="https://dinkotom.github.io/domov-60de93c6/">← Doma</a>
     __EDIT__
   </footer>
 </div>
