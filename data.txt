@@ -1,0 +1,24 @@
+# Co kde je — databáze úložišť v domácnosti
+#
+# Jak přidat věc: napiš nový řádek ve tvaru
+#     Název | Místo | Detail (kde přesně) | Štítky
+# Místo, Detail i Štítky jsou volitelné. Štítků může být víc oddělených čárkou.
+# Řádky začínající # jsou poznámky a ignorují se. Pořadí nehraje roli.
+#
+# Příklady:
+#     Stan | Půda | sektor 5, modrá krabice | kemp
+#     Lékárnička | Koupelna | horní skříňka
+
+Věci k simulátoru | Půda | sektor 10, 2 krabice
+Knihy o výtvarném umění | Půda | sektor 10, 1 krabice
+Dřevěné hračky | Půda | sektor 9–10, 4 krabice
+Látky, šití | Půda | sektor 8–10, 10 krabic
+Výkresy velkoformátové | Půda | sektor 5
+Promítací plátna | Altán |
+Vakuovačka | Kuchyně | skříň vedle lednice, 2. police shora, za zlatou krabicí
+Skládací schůdky | Altán |
+Světýlka na vánoční strom a ozdoby | Technická v patře |
+Věci z auta | Půda | sektor 5, v papírové krabici | Antoine
+Stativ (fotografický) | Půda | sektor 5, v černém obalu
+Lyžařské kalhoty | Půda | sektor 5, v průhledné krabici | táta
+Boty na běžky | Půda | sektor 5, v papírové krabici | táta
