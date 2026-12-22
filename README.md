@@ -1,35 +1,33 @@
 # Co kde je? — domácí archiv
 
-Webová databáze uschovaných věcí v domácnosti. Z jednoduchého textového souboru
-[data.txt](data.txt) se generuje hledatelná stránka (vyhledávání bez ohledu na
-diakritiku, filtr podle místa, počty krabic). GitHub Actions po každé úpravě
-přegeneruje a publikuje na GitHub Pages. Stránka má `noindex` (nedohledatelná přes Google).
+Webová databáze uschovaných věcí v domácnosti. Kdokoli z rodiny s odkazem může
+věci hledat, přidávat, upravovat i mazat přímo ve stránce (tlačítko **+ Přidat**,
+klepnutí na věc = úprava). Na telefonu jde stránka přidat na plochu jako aplikace
+(Safari → Sdílet → Přidat na plochu; Chrome → ⋮ → Přidat na plochu).
 
-## Přidání / úprava věci
-
-Uprav [data.txt](data.txt) (přímo na GitHubu — tlačítko ✎ ve footeru stránky, nebo
-zde) a ulož (commit). Stránka se sama přegeneruje do ~minuty.
-
-Formát řádku:
+## Jak to funguje
 
 ```
-Název | Místo | Detail (kde přesně) | Štítky
+stránka (GitHub Pages, site/)  ──GET/POST──▶  Apps Script (apps_script/Code.gs)  ──▶  Google Tabulka
 ```
 
-- **Místo**, **Detail** i **Štítky** jsou volitelné.
-- Štítků může být víc oddělených čárkou (např. `Antoine, kemp`).
-- Když je v Detailu „N krabic", zobrazí se odznak počtu.
-- Řádky začínající `#` jsou poznámky.
+- **Data** jsou v Google Tabulce **„Co kde je – data“** (Drive tomas.dinkov@gmail.com),
+  první list, sloupce `id | nazev | misto | detail | stitky | upraveno`.
+  Hromadné úpravy jdou dělat přímo v tabulce — řádek bez `id` dostane id sám.
+  Smazané věci se přesouvají na list `smazane`; tabulka má i historii verzí.
+- **API** je Apps Script vázaný na tabulku, nasazený jako webová aplikace
+  (Spustit jako: já, Přístup: Kdokoli). Jeho URL je v `site/index.html` (`var API`).
+- **Stránka** je statická (`site/`), GitHub Actions ji při pushi nasadí na Pages.
+  Poslední načtený seznam si drží v `localStorage`, takže se ukáže i offline.
+- Přístup = kdo má odkaz, smí měnit. Stránka má `noindex`, URL je neuhádnutelná.
 
-Příklad:
+## Úprava API
 
-```
-Stan | Půda | sektor 5, modrá krabice | kemp
-Lékárnička | Koupelna | horní skříňka
-```
+Po změně `apps_script/Code.gs`: v tabulce Rozšíření → Apps Script → vložit kód →
+**Nasadit → Spravovat nasazení → ✎ → Verze: Nová verze → Nasadit**. Tak zůstane
+stejná URL (nové nasazení by URL změnilo).
 
 ## Lokálně
 
-```sh
-python3 co_kde.py --out out.html   # bez závislostí (jen standardní knihovna)
-```
+Stačí otevřít `site/index.html` přes libovolný statický server
+(`python3 -m http.server -d site`).
